@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T00:18:10.950118+00:00",
+ "generated_at": "2026-12-08T00:22:20.054521+00:00",
  "tiers": [
   {
    "key": "venomous-abyss",
@@ -12,7 +12,7 @@
    "snapshot": "venomous-abyss/latest.json",
    "guilds": "venomous-abyss/guilds.json",
    "compare": "venomous-abyss/compare.json",
-   "updated_at": "2026-12-08T00:17:10.362225+00:00",
+   "updated_at": "2026-12-08T00:21:27.997126+00:00",
    "backfill": null,
    "enrich": {
     "done": 76877,
