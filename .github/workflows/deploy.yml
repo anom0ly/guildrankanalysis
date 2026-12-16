@@ -47,7 +47,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -129,5 +129,20 @@ jobs:
         with:
           path: site
 
+      # GitHub sometimes can't find the artifact for a second or two after
+      # it's uploaded ("No artifacts named github-pages were found"), and
+      # deploy-pages only looks once. Let the first try fail quietly, wait,
+      # and try once more; the job fails only if the second try fails too.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+
+      - name: Wait before retrying the publish
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::Publishing failed on the first try; retrying in 20 seconds."
+          sleep 20
+
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
