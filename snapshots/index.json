@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-31T18:31:56.695157+00:00",
+ "generated_at": "2027-01-01T18:14:37.842848+00:00",
  "tiers": [
   {
    "key": "venomous-abyss",
@@ -12,11 +12,11 @@
    "snapshot": "venomous-abyss/latest.json",
    "guilds": "venomous-abyss/guilds.json",
    "compare": "venomous-abyss/compare.json",
-   "updated_at": "2026-12-31T18:30:59.333725+00:00",
+   "updated_at": "2027-01-01T18:13:11.672294+00:00",
    "backfill": null,
    "enrich": {
-    "done": 82370,
-    "total": 82388
+    "done": 82377,
+    "total": 82395
    }
   },
   {
@@ -94,11 +94,11 @@
  ],
  "run": {
   "tier": "venomous-abyss",
-  "run_id": "2026-12-31",
-  "started_at": "2026-12-31T17:41:19.775570+00:00",
-  "completed_at": "2026-12-31T17:59:00.370370+00:00",
+  "run_id": "2027-01-01",
+  "started_at": "2027-01-01T17:54:23.507955+00:00",
+  "completed_at": "2027-01-01T18:10:04.393117+00:00",
   "complete": true,
-  "done": 4777,
-  "total": 6031
+  "done": 4778,
+  "total": 6033
  }
 }
